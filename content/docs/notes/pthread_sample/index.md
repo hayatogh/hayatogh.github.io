@@ -1,5 +1,5 @@
 ---
-title: "Pthread Sample"
+title: "pthread sample"
 weight: 1
 # bookFlatSection: false
 # bookToc: true
@@ -9,11 +9,14 @@ weight: 1
 # bookSearchExclude: false
 # bookHref: ''
 # bookIcon: ''
-draft: true
 ---
 
+## Sample
+
+```c {file="sample.c"}
+```
 
 ```c
-	/* unsigned long page_sz = sysconf(_SC_PAGE_SIZE); */
-	/* printf("PAGESIZE: %lu\n", page_sz); */
+	unsigned long page_sz = sysconf(_SC_PAGE_SIZE);
+	printf("PAGESIZE: %lu\n", page_sz);
 ```
