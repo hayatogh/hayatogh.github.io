@@ -11,6 +11,8 @@ weight: 1
 # bookIcon: ''
 ---
 
+## Setups
+
 ```text
 # Locate shared libraries from target environment
 #   $ dpkg-deb -x libc6_*.deb sysroot
@@ -63,3 +65,33 @@ coredumpctl -o core.$PID dump $PID
 
 [core(5)](https://man7.org/linux/man-pages/man5/core.5.html)\
 systemd-coredump utilizes /proc/sys/kernel/core_pattern to process coredumps
+
+## Commands
+
+```text
+(gdb) ptype /o struct foo
+/* offset      |    size */  type = struct foo {
+/*      0      |       4 */    int a;
+/* XXX  4-byte hole      */
+/*      8      |       8 */    long b;
+/*     16      |       1 */    char c;
+/* XXX  7-byte padding   */
+
+                               /* total size (bytes):   24 */
+                             }
+
+(gdb) ptype struct foo
+  Shows the definition only, without offsets.
+(gdb) ptype /o variable
+  Follows the variable to its type and shows the layout.
+(gdb) ptype /ox struct foo
+  Shows offsets in hexadecimal.
+(gdb) print sizeof(struct foo)
+  Shows only the size of the struct.
+(gdb) print &((struct foo *)0)->b
+  Shows the offset of a single member (same as offsetof).
+(gdb) print offsetof(struct foo, b)
+  Works only if you built with macro info (-g3).
+(gdb) whatis expression
+  Shows only the type name.
+```

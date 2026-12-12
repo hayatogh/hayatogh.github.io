@@ -19,3 +19,7 @@ sudo apt install linux-image-amd64-dbg
 # Or
 sudo dnf install kernel-debuginfo
 ```
+
+```text
+crash> p saved_command_line
+```

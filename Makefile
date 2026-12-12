@@ -3,7 +3,7 @@
 all:
 	hugo server -D --minify
 
-nodraft:
+nodraft: clean
 	hugo server --minify
 
 update:
