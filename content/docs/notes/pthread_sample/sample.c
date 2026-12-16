@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <unistd.h>
 #include <semaphore.h>
+#include <time.h>
 
 #define errc(eval, code, fmt, ...) do {		\
 	errno = (code);				\
@@ -58,6 +59,8 @@ int main(void)
 	struct thread_info *tinfo;
 	int s;
 	void *res;
+	struct timespec start_time, end_time;
+	double elapsed_time;
 
 	/* setup */
 	if (setvbuf(stdout, NULL, _IOLBF, 0))
@@ -75,6 +78,9 @@ int main(void)
 			err(EXIT_FAILURE, "sem_init");
 	}
 	printf("main: start as TID %d\n", gettid());
+
+	if (clock_gettime(CLOCK_MONOTONIC, &start_time) == -1)
+		err(EXIT_FAILURE, "clock_gettime");
 
 	/* create and join */
 	for (int i = 0; i < NUM_THREADS; i++) {
@@ -96,6 +102,11 @@ int main(void)
 	}
 	printf("main: pthread_join OK\n");
 
-	printf("main: end\n");
+	if (clock_gettime(CLOCK_MONOTONIC, &end_time) == -1)
+		err(EXIT_FAILURE, "clock_gettime");
+	elapsed_time = (end_time.tv_sec - start_time.tv_sec)
+		       + (end_time.tv_nsec - start_time.tv_nsec) / 1e9;
+	printf("main: took %.6f sec\n", elapsed_time);
+
 	return EXIT_SUCCESS;
 }
